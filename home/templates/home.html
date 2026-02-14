@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Home - OLX 4 You
+{% endblock title %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- categories strip -->
+<div class="category-container">
+    {% for c in cat %}
+    <div class="category">
+        <a href="{% url 'categoryview' c.id %}">
+            <img src="{{ c.imgc.url }}" alt="{{ c.name }}">
+            <h5>{{ c.name }}</h5>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- products grid -->
+<div class="card-container">
+    {% for p in prod %}
+    <div class="main">
+        <div class="img-box">
+            <img src="{{ p.img1.url }}" alt="{{ p.name }}">
+            <a href="">
+                <div class="wishlist">🛒</div>
+            </a>
+        </div>
+        <div class="card-body">
+            <h5 class="title">{{ p.name }}</h5>
+            <h4 class="price">₹ {{ p.price }}</h4>
+            <p class="details">{{ p.description|truncatewords:15 }}</p>
+            <p class="condition">Good condition</p>
+            <a href="{% url 'viewproduct' p.id %}" class="btn btn-primary">Product details</a>
+            <a href="{% url 'add_to_cart' p.id %}" class="btn btn-outline-success ms-2">Add to Cart</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>No products available.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+{% endblock %}

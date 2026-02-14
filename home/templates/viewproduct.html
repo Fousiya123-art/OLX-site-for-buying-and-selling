@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{%load static%}
+{% block title %}
+Home - OLX 4 You
+{% endblock title %}
+
+{% block body_class %}home-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/viewproduct.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1>{{product.name}}</h1>
+<div class="product-detail-container">
+    <div class="image-section">
+        <img src="{{ product.img1.url }}" alt="{{ product.name }}">
+    </div>
+    <div class="info-section">
+        <h2>Price: ₹ {{ product.price }}</h2>
+        <p>{{ product.description }}</p>
+        <p>Condition: Good</p>
+        <!-- link triggers add_to_cart view; login_required will redirect if not logged in -->
+        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary">
+            Add to Cart
+        </a>
+    </div>
+
+    {% endblock %}
+    {% block extra_js %}
+
+    {% endblock %}

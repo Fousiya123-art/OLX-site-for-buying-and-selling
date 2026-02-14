@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+Add product
+{% endblock %}
+{% block extra_css %}
+
+{% endblock %}
+{% block body_class %}add_product{% endblock %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% block content %}
+<h2>User Profile</h2>
+<hr>
+<h2>{{user.username}}</h2>
+<h2>{{user.profile.phone}}</h2>
+<h2>{{user.profile.address}}</h2>
+<img src="{{ user.profile.imgp.url }}" alt="Profile Image" style="width:200px;height:200px;">
+
+<h3>Your Products:</h3>
+<div class="cardiv" style="
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+     ">
+    {% for p in prod %}
+    <div class="procard">
+        <img src="{{ p.img1.url }}" alt="{{ p.name }}" width="150" height="150">
+        <h4>{{ p.name }}</h4>
+        <p>Price: ₹ {{ p.price }}</p>
+        <p>Category: {{ p.cat.name }}</p>
+    </div>
+    {% empty %}
+    <p>You have not added any products yet.</p>
+    {% endfor %}
+</div>
+
+
+
+{% endblock %}

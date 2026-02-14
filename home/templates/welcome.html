@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+Add product
+{% endblock %}
+{% block extra_css %}
+
+{% endblock %}
+{% block body_class %}add_product{% endblock %}
+
+{% block content %}
+<h2>Welcome to OXL 4 You
+
+</h2>
+<h3>Please login to continue</h3>
+<button><a href="{% url 'login' %}">Login</button>
+{% endblock %}
